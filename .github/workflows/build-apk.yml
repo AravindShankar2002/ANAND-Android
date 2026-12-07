@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip ANAND-Android-Source.zip
+        run: unzip ANAND-Android-Cloud-MVP.zip
         
       - name: Fix JVM targets
         run: |
