@@ -17,6 +17,27 @@ jobs:
 
       - name: Extract project
         run: unzip ANAND-Android-Source.zip
+        
+      - name: Fix JVM targets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("ANAND/app/build.gradle.kts")
+          s = p.read_text()
+          marker = "    buildFeatures { compose = true }"
+          fix = """    compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+
+          """
+          assert marker in s
+          p.write_text(s.replace(marker, fix + marker, 1))
+          PY
+          
 
       - uses: actions/setup-java@v4
         with:
