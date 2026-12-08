@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip ANAND-Android-2.0-Dark-Redesign.zip
+        run: unzip ANAND-Android-2.0-Dark-Redesign-FIXED.zip
         
       - name: Fix JVM targets
         run: |
